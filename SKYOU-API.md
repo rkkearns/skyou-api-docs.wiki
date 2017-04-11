@@ -1,0 +1,241 @@
+# Definitions
+
+|Term|Description|
+|---|---|
+|Product|A product is an item for sale.|
+|Product Variant|A product variant is a specific version of a product, such as different sizes.|
+
+# Getting Started
+The base endpoint URL is `https://api.skyou.com`.
+
+The sandbox base endpoint URL is `https://qa-api.skyou.com`.
+
+# API Basics
+- SKYOU API is RESTful.
+- All request must be made over HTTPS.
+- API supports JSON only.
+- Set headers. `Authorization: ACCESS_TOKEN` and `Content-Type: application/json`.
+
+# Authentication
+Access tokens are used to authenticate your requests by setting header `Authorization: ACCESS_TOKEN`. Tokens are provided by SKYOU.
+
+# API Call Limit
+The API call limit operates using a "leaky bucket" algorithm [Not implemented yet]
+
+# Status codes
+2xx - success
+4xx - client error
+5xx - SKYOU error
+
+# Setup Products
+Currently there is no  way to fetch products by API. 
+
+Products should be configured manually by obtaining SKYOU IDs from the product page:
+
+[[images/product_page_api_settings.png]]
+
+[[images/product_page_api_settings_popup.png]]
+
+# Resources
+## Order
+
+```
+POST /orders
+```
+
+Create a new order
+```json
+{
+  "order": {
+    "customer": {
+      "email": "john.smith@skyou.com",
+      "firstName": "John",
+      "lastName": "Smith"
+    },
+    "shippingAddress": {
+      "address1": "123 Some St",
+      "address2": "",
+      "firstName": "John",
+      "lastName": "Smith",
+      "country": "US",
+      "province": "CA",
+      "city": "Los Angeles",
+      "zip": "90001",
+      "phone": "111111111111"
+    },
+    "lineItems": [
+      {
+        "variantId": "08d153cd-542d-4ca2-8d29-2a7b1f5f6a87",
+        "price": "25",
+        "quantity": 2
+      }
+    ]
+  }
+}
+```
+
+Response:
+201 Created
+```json
+{
+  "order": {
+    "id": "31356d0e-d7b3-4e0d-9aae-985bca08ebb1",
+    "customer": {
+      "email": "john.smith@skyou.com",
+      "firstName": "John",
+      "lastName": "Smith"
+    },
+    "shippingAddress": {
+      "address1": "123 Some St",
+      "address2": "",
+      "country": "US",
+      "city": "Los Angeles",
+      "zip": "90001",
+      "phone": "111111111111",
+      "province": "CA"
+    },
+    "lineItems": [
+      {
+        "id": "771052f6-8a84-4c6e-b9ea-79e93a5c85c5",
+        "productId": "398320f5-575e-4cb7-87a3-64ac9143339a",
+        "variantId": "08d153cd-542d-4ca2-8d29-2a7b1f5f6a84",
+        "price": 25,
+        "quantity": 2
+      }
+    ]
+  }
+}
+```
+
+The order is not created if incoming order doesn’t have SKYOU products and status code 200 returned with message:
+```json
+{
+  "message": "SKYOU products not found"
+}
+```
+
+```
+GET /api/orders/{skyou_order_id}
+```
+
+Fetch specific order
+
+Response: 200 OK
+```json
+{
+  "order": {
+    "id": "31356d0e-d7b3-4e0d-9aae-985bca08ebb1",
+    "customer": {
+      "email": "john.smith@skyou.com",
+      "firstName": "John",
+      "lastName": "Smith"
+    },
+    "shippingAddress": {
+      "address1": "123 Some St",
+      "address2": "",
+      "country": "US",
+      "city": "Los Angeles",
+      "zip": "90001",
+      "phone": "111111111111",
+      "province": "CA"
+    },
+    "lineItems": [
+      {
+        "id": "771052f6-8a84-4c6e-b9ea-79e93a5c85c5",
+        "productId": "398320f5-575e-4cb7-87a3-64ac9143339a",
+        "variantId": "08d153cd-542d-4ca2-8d29-2a7b1f5f6a84",
+        "price": 25,
+        "quantity": 2
+      }
+    ]
+  }
+}
+```
+
+### Order properties
+|Property|Type|Description|
+|---|---|---|
+|id|uuid|SKYOU order id|
+|totalPrice|string|Total order price, e.g. "39.95"|
+|Customer|object|Customer details object|
+|customer.email|string||
+|customer.firstName|string||
+|customer.lastName|string||
+|Shipping Address|object|Shipping address object|
+|shippingAddress.address1|string||
+|shippingAddress.address2|string||
+|shippingAddress.firstName|string||
+|shippingAddress.lastName|string||
+|shippingAddress.country|string||
+|shippingAddress.city|string||
+|shippingAddress.zip|string||
+|shippingAddress.phone|string||
+|shippingAddress.province|string|The name of the state or province of the shipping address|
+|Line Items|object[]|Array of line items|
+|lineItems[].id|uuid|SKYOU line item id|
+|lineItems[].productId|uuid|SKYOU product ID|
+|lineItems[].variantId|uuid|SKYOU variant ID|
+|lineItems[].price|string|Price of item, e.g. "39.95"|
+|lineItems[].quantity|integer|Number of products purchased|
+|lineItems[].properties|object[]|Array with custom information for the item [Not implemented yet]|
+
+## Fulfillment
+
+### Fulfillment properties
+|Property|Type|Description|
+|---|---|---|
+|id|uuid|SKYOU id|
+|trackingNumber|string||
+|trackingCompany|string|dhl, fedex, ups, usps, hk post, china post|
+|trackingUrl|string||
+|orderId|uuid|SKYOU order ID|
+|Line Items|object[]|Array of line items|
+|lineItems[].id|uuid|SKYOU line item ID|
+|lineItems[].quantity|int|The number of items in the fulfillment|
+
+ ## Webhook
+Registers endpoints to send HTTP requests from SKYOU CS for specific events. A partner should provide a URL (POST) to let SKYOU register the webhook in CS.
+
+Your webhook acknowledges that it received data by sending a 200 OK response.  Any response outside of the 200 range will let SKYOU know that you did not receive your webhook. A webhook notification will not be sent after 10 consecutive failures.
+
+### Events
+|Event|Description|
+|---|---|
+|fulfillment/create|Shipment of one or more items in the order|
+
+
+### Verify webhook
+Webhooks can be verified by calculating a digital signature. 
+
+Each Webhook request includes a `X-Skyou-Content-sha256` header which is generated using the API secret, along with the data sent in the request.
+
+To verify that the request came from SKYOU API, compute the HMAC SHA256 digest according to the algorithm below and compare it to the value of the `X-Skyou-Content-sha256` header. If they match then request is correct.
+
+Webhook request includes the `X-Skyou-Event` header with event type that corresponds to the webhook, e.g. `fulfillment/create`.
+
+PHP:
+```php
+<?php
+define('API_SECRET', 'your_secret');
+function verify_webhook($data, $hmac_header)
+{
+  $calculated_hmac = base64_encode(hash_hmac('sha256', $data, API_SECRET, true));
+  return ($hmac_header == $calculated_hmac);
+}
+
+$hmac_header = $_SERVER['X-Skyou-Content-sha256'];
+$data = file_get_contents('php://input');
+$verified = verify_webhook($data, $hmac_header);
+?>
+```
+
+Java:
+```java
+private void assertIfHashIsCorrect(String appKey, String data, String hash) throws Exception {
+    Mac sha256HMAC = Mac.getInstance("HmacSHA256");
+    sha256HMAC.init(new SecretKeySpec(appKey.getBytes(), "HmacSHA256"));
+    final byte[] dataBytes = sha256HMAC.doFinal(data.getBytes());
+    final String hash1 = Base64.encodeBase64String(dataBytes).trim();
+    Assert.assertEquals(hash, hash1);
+}
+```
