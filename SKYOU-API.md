@@ -36,6 +36,9 @@ Products should be configured manually by obtaining SKYOU IDs from the product p
 
 [[images/product_page_api_settings_popup.png]]
 
+## Magento Store Product Setup
+where to associate your Magento product with SKYOU product variant ID to make it identifiable by API.
+
 # Resources
 ## Order
 
