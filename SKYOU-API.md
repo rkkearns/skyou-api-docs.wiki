@@ -118,7 +118,7 @@ The order is not created if incoming order doesn’t have SKYOU products and sta
 ```
 
 ```
-GET /api/orders/{skyou_order_id}
+GET /orders/{skyou_order_id}
 ```
 
 Fetch specific order
