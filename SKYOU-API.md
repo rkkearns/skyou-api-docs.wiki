@@ -77,6 +77,27 @@ Create a new order
 }
 ```
 
+|Property|Type|Description|
+|---|---|---|
+|Customer|object|Customer details object|
+|customer.email|string||
+|customer.firstName|string||
+|customer.lastName|string||
+|Shipping Address|object|Shipping address object|
+|shippingAddress.address1|string|Required|
+|shippingAddress.address2|string||
+|shippingAddress.firstName|string|Required|
+|shippingAddress.lastName|string|Required|
+|shippingAddress.country|string|Required|
+|shippingAddress.city|string|Required|
+|shippingAddress.zip|string|Required|
+|shippingAddress.phone|string||
+|shippingAddress.province|string|The name of the state or province of the shipping address|
+|Line Items|object[]|Array of line items|
+|lineItems[].variantId|uuid|Required. SKYOU variant ID|
+|lineItems[].price|string|Required. Price of item, e.g. "39.95"|
+|lineItems[].quantity|integer|Required. Number of products purchased|
+
 Response:
 201 Created
 ```json
