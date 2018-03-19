@@ -1,0 +1,146 @@
+### 1. Global
+#### 1.1 Create template 'product.skyou.metafields.liquid' including code:
+```
+{% layout none %}
+{{ product.metafields.skyou-st | json }}
+```
+![](https://cdn.shopify.com/s/files/1/1227/1058/files/SKYOU-Step-1.jpg?14686276732756990197)
+
+### 2. Product page
+#### 2.1. Product image. 
+Find container where default product image is loading and replace it with next part of code:
+```
+<!-- SKYOU SHOPPER TOOL START -->
+{% if product.metafields.skyou-st.st_version == "1" %}
+<script type="text/javascript" src="{{ product.metafields.skyou-st.st_shopper_tool_resources_url }}shopper-tool-shopify-opt.js"></script>
+<script type="text/javascript" >
+$(function() {
+	skyou.st.ShopperToolShopify().renderOnPage(
+		"{{ product.metafields.skyou-st.st_design_resources_url }}",
+		"{{ product.metafields.skyou-st.st_design_tool_resources_url }}",
+		"{{ product.metafields.skyou-st.st_product_code }}",
+		"{{ product.metafields.skyou-st.st_background_colors }}",
+		window.location.search,
+		$("#stViewAttach-{{product.id}}"),
+		$("#stControlsAttach-{{product.id}}"),
+		$("#stOptionsAttach-{{product.id}}"),
+		$("#stCartAttach-{{product.id}}")
+	);
+})
+</script>
+<div class=’stImageView’ style="float: right" >
+	<div id="stViewAttach-{{product.id}}" ></div>
+	<div id="stControlsAttach-{{product.id}}" ></div>
+</div>
+{% else %}
+<!-- SKYOU SHOPPER TOOL END -->
+{% comment %} Default images code  {% endcomment %}
+
+{% endif %}
+```
+![](https://cdn.shopify.com/s/files/1/1227/1058/files/SKYOU-Step-2.jpg?14686276732756990197)
+
+Put your default image code after line (it will load default image for non-SKYOU products):
+```
+{% comment %} Default images code  {% endcomment %}
+```
+![](https://cdn.shopify.com/s/files/1/1227/1058/files/Skyout-Step-3.jpg?14686276732756990197)
+
+#### 2.2. Product swatches.
+Find a container with product swatches and paste next code:
+
+```
+<!-- SKYOU SHOPPER TOOL START -->
+{% if product.metafields.skyou-st.st_version == "1" %}
+     <div class="stOptionsAttach" id="stOptionsAttach-{{product.id}}" style="margin-bottom: 16px" ></div>
+     <div class="stCartAttach" id="stCartAttach-{{product.id}}" style="display: none" ></div>
+{% endif %}
+<!-- SKYOU SHOPPER TOOL END -->
+```
+![](https://cdn.shopify.com/s/files/1/1227/1058/files/Skyou-Step-4.jpg?14686276732756990197)
+
+### 2.3. Add to cart
+#### 2.3.1. Form
+Find your product form ID to use in next step (if there is no ID, you need to add some ID name)
+![](https://cdn.shopify.com/s/files/1/1227/1058/files/Skyou-Step-5.jpg?10989616450743517076)
+
+#### 2.3.2. Submit button
+Find submit button and using form ID from the previous step add next line (in out case ID is 'AddToCartForm'):
+```
+{% if product.metafields.skyou-st.st_version == "1" %}onclick="document.getElementById('AddToCartForm').submit(); return false;"{% endif %}
+```
+
+Before:
+
+![](https://cdn.shopify.com/s/files/1/1227/1058/files/SKYOU-Step-6.jpg?10989616450743517076)
+
+After:
+![](https://cdn.shopify.com/s/files/1/1227/1058/files/SKYOU-Step-7.jpg?10989616450743517076)
+
+### 3. Cart page
+#### 3.1. Line items image/link
+Open cart.liquid template, fine where line_items for..in loop is presented, and paste code:
+
+```
+<!-- SKYOU SHOPPER TOOL START -->
+{% if product.metafields.skyou-st.st_version == "1" %}
+<script type="text/javascript" src="{{ product.metafields.skyou-st.st_shopper_tool_resources_url }}shopper-tool-shopify-opt.js"></script>
+<script type="text/javascript" >
+$(function() {
+	skyou.st.ShopperToolShopify().renderOnPage(
+		"{{ product.metafields.skyou-st.st_design_resources_url }}",
+		"{{ product.metafields.skyou-st.st_design_tool_resources_url }}",
+		"{{ product.metafields.skyou-st.st_product_code }}",
+		"{{ product.metafields.skyou-st.st_background_colors }}",
+		window.location.search,
+		$("#stViewAttach-{{product.id}}"),
+		$("#stControlsAttach-{{product.id}}"),
+		$("#stOptionsAttach-{{product.id}}"),
+		$("#stCartAttach-{{product.id}}")
+	);
+})
+</script>
+<div class=’stImageView’ style="float: right" >
+	<div id="stViewAttach-{{product.id}}" ></div>
+	<div id="stControlsAttach-{{product.id}}" ></div>
+</div>
+{% else %}
+<!-- SKYOU SHOPPER TOOL END -->
+{% comment %} Default images code  {% endcomment %}
+
+{% endif %}
+```
+Where after 'Default line item code' line need to add default code that was before
+
+Before:
+
+![](https://cdn.shopify.com/s/files/1/1227/1058/files/SKYOU-Step-8_2c336092-7c59-4bfa-ae8e-43fff720854a.jpg?12733616634716486227)
+
+After:
+
+![](https://cdn.shopify.com/s/files/1/1227/1058/files/SKYOU-Step-9.jpg?8460427121450202142)
+
+### 4. Styling
+Add next lines of code into your styles.css file:
+```
+.cart__image canvas,
+.stImageView canvas { 
+   max-width: 100%; 
+   height: auto !important;
+}
+```
+
+### 5. Emails
+#### 5.1. Images
+To show correct images on Order Confirmation / Shipping confirmation emails, you need to replace default line_item image code:
+
+```
+<!-- SKYOU SHOPPER TOOL START -->
+{% if line.product.metafields.skyou-st.st_version == "1" and line.properties.color %}
+  <img src="{{ line.product.metafields.skyou-st.st_design_resources_url }}full0s-{{ line.properties.color }}.png" width="100" height="100" />
+{% else %}
+<!-- SKYOU SHOPPER TOOL END -->
+  <img src="{{ line | img_url: 'small' }}" /> 
+{% endif %}
+
+```
