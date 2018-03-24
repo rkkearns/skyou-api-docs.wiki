@@ -65,7 +65,7 @@ Find your product form ID to use in next step (if there is no ID, you need to ad
 ![](https://cdn.shopify.com/s/files/1/1227/1058/files/Step-2-3-1-1.jpg?9171626913195471371)
 
 #### 2.3.2. Submit button
-Find submit button and using form ID from the previous step add next line (in out case ID is 'AddToCartForm'):
+Find submit button and using form ID from the previous step add next line (in our example ID is 'AddToCartForm'):
 ```
 {% if product.metafields.skyou-st.st_version == "1" %}onclick="document.getElementById('AddToCartForm').submit(); return false;"{% endif %}
 ```
