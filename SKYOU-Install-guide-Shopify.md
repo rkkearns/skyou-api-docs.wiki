@@ -71,11 +71,18 @@ Find submit button and using form ID from the previous step add next line (in ou
 ```
 
 Before:
-
-![](https://cdn.shopify.com/s/files/1/1227/1058/files/SKYOU-Step-6.jpg?10989616450743517076)
+```
+<button type="submit" name="add">
+  <span id="AddToCartText">{{ 'products.product.add_to_cart' | t }}</span>
+</button>
+```
 
 After:
-![](https://cdn.shopify.com/s/files/1/1227/1058/files/SKYOU-Step-7.jpg?10989616450743517076)
+```
+<button type="submit" name="add" {% if product.metafields.skyou-st.st_version == "1" %} onclick="document.getElementById('AddToCartForm').submit(); return false;" {% endif %}>
+  <span id="AddToCartText">{{ 'products.product.add_to_cart' | t }}</span>
+</button>
+```
 
 ### 3. Cart page
 #### 3.1. Line items image/link
