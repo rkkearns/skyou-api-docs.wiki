@@ -57,7 +57,7 @@ Find a container with product swatches and paste next code:
 {% endif %}
 <!-- SKYOU SHOPPER TOOL END -->
 ```
-![](https://cdn.shopify.com/s/files/1/1227/1058/files/Skyou-Step-4.jpg?14686276732756990197)
+![](https://cdn.shopify.com/s/files/1/1227/1058/files/Step-2--2.jpg?5184349752484394804)
 
 ### 2.3. Add to cart
 #### 2.3.1. Form
