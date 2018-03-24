@@ -62,7 +62,7 @@ Find a container with product swatches and paste next code:
 ### 2.3. Add to cart
 #### 2.3.1. Form
 Find your product form ID to use in next step (if there is no ID, you need to add some ID name)
-![](https://cdn.shopify.com/s/files/1/1227/1058/files/Skyou-Step-5.jpg?10989616450743517076)
+![](https://cdn.shopify.com/s/files/1/1227/1058/files/Step-2-3-1.jpg?15321120002477815966)
 
 #### 2.3.2. Submit button
 Find submit button and using form ID from the previous step add next line (in out case ID is 'AddToCartForm'):
