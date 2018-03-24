@@ -44,7 +44,7 @@ Put your default image code after line (it will load default image for non-SKYOU
 ```
 {% comment %} Default images code  {% endcomment %}
 ```
-![](https://cdn.shopify.com/s/files/1/1227/1058/files/Skyout-Step-3.jpg?14686276732756990197)
+![](https://cdn.shopify.com/s/files/1/1227/1058/files/Step-3.jpg?9770691836183151104)
 
 #### 2.2. Product swatches.
 Find a container with product swatches and paste next code:
