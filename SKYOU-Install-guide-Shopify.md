@@ -44,7 +44,7 @@ Put your default image code after line (it will load default image for non-SKYOU
 ```
 {% comment %} Default images code  {% endcomment %}
 ```
-![](https://cdn.shopify.com/s/files/1/1227/1058/files/Step-3.jpg?9770691836183151104)
+<img src="https://camo.githubusercontent.com/d0f10de2fa1f7a0f36b04b74cd650ba59573db05/68747470733a2f2f63646e2e73686f706966792e636f6d2f732f66696c65732f312f313232372f313035382f66696c65732f537465702d332e6a70673f39373730363931383336313833313531313034" alt="" data-canonical-src="https://cdn.shopify.com/s/files/1/1227/1058/files/Step-3.jpg?9770691836183151104" width="600" height="auto">
 
 #### 2.2. Product swatches.
 Find a container with product swatches and paste next code:
