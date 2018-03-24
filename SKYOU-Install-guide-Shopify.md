@@ -38,7 +38,7 @@ $(function() {
 
 {% endif %}
 ```
-![](https://cdn.shopify.com/s/files/1/1227/1058/files/SKYOU-Step-2.jpg?14686276732756990197)
+![](https://cdn.shopify.com/s/files/1/1227/1058/files/Step-2-1.jpg?2932540570771281563)
 
 Put your default image code after line (it will load default image for non-SKYOU products):
 ```
