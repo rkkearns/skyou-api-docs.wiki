@@ -8,7 +8,7 @@
 
 ### 2. Product page
 #### 2.1. Product image. 
-Find container where the default product image is loading and replace it with this code:
+Find the CSS container where the default product image is loading and replace it with this code:
 ```
 <!-- SKYOU SHOPPER TOOL START -->
 {% if product.metafields.skyou-st.st_version == "1" %}
