@@ -8,7 +8,7 @@
 
 ### 2. Product page
 #### 2.1. Product image. 
-Find container where default product image is loading and replace it with next part of code:
+Find container where the default product image is loading and replace it with this code:
 ```
 <!-- SKYOU SHOPPER TOOL START -->
 {% if product.metafields.skyou-st.st_version == "1" %}
@@ -47,7 +47,7 @@ Put your default image code after line (it will load default image for non-SKYOU
 <img src="https://camo.githubusercontent.com/d0f10de2fa1f7a0f36b04b74cd650ba59573db05/68747470733a2f2f63646e2e73686f706966792e636f6d2f732f66696c65732f312f313232372f313035382f66696c65732f537465702d332e6a70673f39373730363931383336313833313531313034" alt="" data-canonical-src="https://cdn.shopify.com/s/files/1/1227/1058/files/Step-3.jpg?9770691836183151104" width="600" height="auto">
 
 #### 2.2. Product swatches.
-Find a container with product swatches and paste next code:
+Find the container with product swatches and paste this code:
 
 ```
 <!-- SKYOU SHOPPER TOOL START -->
@@ -61,11 +61,11 @@ Find a container with product swatches and paste next code:
 
 ### 2.3. Add to cart
 #### 2.3.1. Form
-Find your product form ID to use in next step (if there is no ID, you need to add some ID name)
+Find your product form ID to use in next step (if there is no ID, you need to add an ID name)
 ![](https://cdn.shopify.com/s/files/1/1227/1058/files/Step-2-3-1-1.jpg?9171626913195471371)
 
 #### 2.3.2. Submit button
-Find submit button and using form ID from the previous step add next line (in our example ID is 'AddToCartForm'):
+Find submit button and using form ID from the previous step add this line (in our example ID is 'AddToCartForm'):
 ```
 {% if product.metafields.skyou-st.st_version == "1" %}onclick="document.getElementById('AddToCartForm').submit(); return false;"{% endif %}
 ```
@@ -86,7 +86,7 @@ After:
 
 ### 3. Cart page
 #### 3.1. Line items image/link
-Open cart.liquid template, fine where line_items for..in loop is presented, and paste code:
+Open cart.liquid template, find where line_items for..in loop is presented, and paste this code:
 
 ```
 <!-- SKYOU SHOPPER TOOL START -->
@@ -117,7 +117,8 @@ $(function() {
 
 {% endif %}
 ```
-Where after 'Default line item code' line need to add default code that was before
+You will need to add back the default code (that was originally there) after "Default line item code"
+See the Before and After below:
 
 Before:
 
@@ -139,7 +140,7 @@ Add next lines of code into your styles.css file:
 
 ### 5. Emails
 #### 5.1. Images
-To show correct images on Order Confirmation / Shipping confirmation emails, you need to replace default line_item image code:
+To show correct images on Order Confirmation / Shipping confirmation emails, you need to replace the default line_item image code:
 
 ```
 <!-- SKYOU SHOPPER TOOL START -->
