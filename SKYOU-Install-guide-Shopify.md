@@ -129,7 +129,7 @@ After:
 ![](https://cdn.shopify.com/s/files/1/1227/1058/files/SKYOU-Step-9.jpg?8460427121450202142)
 
 ### 4. Styling
-Add next lines of code into your styles.css file:
+Add these lines of code into your styles.css file:
 ```
 .cart__image canvas,
 .stImageView canvas { 
@@ -140,7 +140,7 @@ Add next lines of code into your styles.css file:
 
 ### 5. Emails
 #### 5.1. Images
-To show correct images on Order Confirmation / Shipping confirmation emails, you need to replace the default line_item image code:
+To show correct images on Order Confirmation / Shipping confirmation emails, you will need to replace the default line_item image code:
 
 ```
 <!-- SKYOU SHOPPER TOOL START -->
