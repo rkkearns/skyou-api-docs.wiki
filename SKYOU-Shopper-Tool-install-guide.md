@@ -89,28 +89,22 @@ After:
 Open cart.liquid template, find where line_items for..in loop is presented, and paste this code:
 
 ```
-<!-- SKYOU SHOPPER TOOL START -->
-{% if product.metafields.skyou-st.st_version == "1" %}
-<script type="text/javascript" src="{{ product.metafields.skyou-st.st_shopper_tool_resources_url }}shopper-tool-shopify-opt.js"></script>
-<script type="text/javascript" >
-$(function() {
-	skyou.st.ShopperToolShopify().renderOnPage(
-		"{{ product.metafields.skyou-st.st_design_resources_url }}",
-		"{{ product.metafields.skyou-st.st_design_tool_resources_url }}",
-		"{{ product.metafields.skyou-st.st_product_code }}",
-		"{{ product.metafields.skyou-st.st_background_colors }}",
-		window.location.search,
-		$("#stViewAttach-{{product.id}}"),
-		$("#stControlsAttach-{{product.id}}"),
-		$("#stOptionsAttach-{{product.id}}"),
-		$("#stCartAttach-{{product.id}}")
-	);
-})
-</script>
-<div class="stImageView" style="float: right" >
-	<div id="stViewAttach-{{product.id}}" ></div>
-	<div id="stControlsAttach-{{product.id}}" ></div>
-</div>
+{% if item.product.metafields.skyou-st.st_version == "1" %}
+	{% assign st_n = st_n | plus: 1 %}
+	<a id="stCartCanvas{{ st_n }}"  href="{{ item.url | within: collections.all }}&color={{ item.properties.color }}" class="cart_page_image" ></a>
+	<script type="text/javascript" src="{{ item.product.metafields.skyou-st.st_shopper_tool_resources_url }}shopper-tool-shopify-opt.js"></script>
+	<script type="text/javascript" >
+	  $(function() { 
+		skyou.st.ShopperToolShopify().renderInCart(
+		  "{{ item.product.metafields.skyou-st.st_design_resources_url }}",
+		  "{{ item.product.metafields.skyou-st.st_design_tool_resources_url }}",
+		  "{{ item.product.metafields.skyou-st.st_product_code }}",
+		  "{{ item.product.metafields.skyou-st.st_background_colors }}",
+		  "{{ item.properties.color }}",
+		  $("#stCartCanvas{{ st_n }}")
+		);
+	  })
+	</script>
 {% else %}
 <!-- SKYOU SHOPPER TOOL END -->
 {% comment %} Default images code  {% endcomment %}
