@@ -107,7 +107,7 @@ $(function() {
 	);
 })
 </script>
-<div class=’stImageView’ style="float: right" >
+<div class="stImageView" style="float: right" >
 	<div id="stViewAttach-{{product.id}}" ></div>
 	<div id="stControlsAttach-{{product.id}}" ></div>
 </div>
