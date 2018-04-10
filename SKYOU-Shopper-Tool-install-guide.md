@@ -85,7 +85,7 @@ After:
 ```
 
 ### 3. Cart page
-#### 3.1. Line items image/link
+#### 3.1. Line items image
 Open cart.liquid template, find where line_items for..in loop is presented, and paste this code:
 
 ```
@@ -122,6 +122,18 @@ After:
 
 ![](https://cdn.shopify.com/s/files/1/1227/1058/files/SKYOU-Step-9.jpg?8460427121450202142)
 
+#### 3.2. Line items link
+Replace line item link to match color
+
+```
+{% if item.product.metafields.skyou-st.st_version == "1" %}
+	<a href="{{ item.url | within: collections.all }}&color={{ item.properties.color }}">{{ item.title }}</a>
+{% else %}
+	<a href="{{ item.url | within: collections.all }}">{{ item.title }}</a>
+{% endif %}
+```
+
+
 ### 4. Styling
 Add these lines of code into your styles.css file:
 ```
@@ -146,3 +158,6 @@ To show correct images on Order Confirmation / Shipping confirmation emails, you
 {% endif %}
 
 ```
+
+### 6. Checkout
+Please note that checkout images are not customizable
