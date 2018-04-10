@@ -161,3 +161,6 @@ To show correct images on Order Confirmation / Shipping confirmation emails, you
 
 ### 6. Checkout
 Please note that checkout images are not customizable
+
+### 7. Other
+After switching store theme, changes needs to be done in newly published theme also
