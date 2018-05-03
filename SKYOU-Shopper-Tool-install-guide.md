@@ -1,5 +1,5 @@
 ### 1. Global
-#### 1.1 Create .liquid template 'product.skyou.metafields.liquid' and add this code to it:
+#### 1.1 Create new product liquid template called 'skyou.metafields' and add this code to it:
 ```
 {% layout none %}
 {{ product.metafields.skyou-st | json }}
