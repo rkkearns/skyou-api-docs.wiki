@@ -91,7 +91,7 @@ Open cart.liquid template, find where line_items for..in loop is presented, and 
 ```
 {% if item.product.metafields.skyou-st.st_version == "1" %}
 	{% assign st_n = st_n | plus: 1 %}
-	<a id="stCartCanvas{{ st_n }}"  href="{{ item.url | within: collections.all }}&color={{ item.properties.color }}" class="cart_page_image" ></a>
+	<a id="stCartCanvas{{ st_n }}"  href="{{ item.url | within: collections.all }}&color={{ item.properties.color }}" class="cart__image" ></a>
 	<script type="text/javascript" src="{{ item.product.metafields.skyou-st.st_shopper_tool_resources_url }}shopper-tool-shopify-opt.js"></script>
 	<script type="text/javascript" >
 	  $(function() { 
