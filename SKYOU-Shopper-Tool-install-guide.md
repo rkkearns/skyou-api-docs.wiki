@@ -151,10 +151,12 @@ To show correct images on Order Confirmation / Shipping confirmation emails, you
 ```
 <!-- SKYOU SHOPPER TOOL START -->
 {% if line.product.metafields.skyou-st.st_version == "1" and line.properties.color %}
-  <img src="{{ line.product.metafields.skyou-st.st_design_resources_url }}full0s-{{ line.properties.color }}.png" width="100" height="100" />
+  <img src="{{ line.product.metafields.skyou-st.st_design_resources_url }}full0s-{{ line.properties.color }}.png" width="60" height="60"  class="order-list__product-image" />
 {% else %}
 <!-- SKYOU SHOPPER TOOL END -->
-  <img src="{{ line | img_url: 'small' }}" /> 
+  {% if line.image %}
+    <img src="{{ line | img_url: 'compact_cropped' }}" align="left" width="60" height="60" class="order-list__product-image"/>
+  {% endif %}
 {% endif %}
 
 ```
