@@ -225,19 +225,19 @@ Response: 200 OK
     ],
     "images": [
       {
-        "src": "https://your.cdn/product/leggins1.png"
+        "src": "https://skyou.cdn/product/leggins1.png"
       },
       {
-        "src": "https://your.cdn/product/leggins2.png"
+        "src": "https://skyou.cdn/product/leggins2.png"
       },
       {
-        "src": "https://your.cdn/product/leggins3.png"
+        "src": "https://skyou.cdn/product/leggins3.png"
       },
       {
-        "src": "https://your.cdn/product/leggins4.png"
+        "src": "https://skyou.cdn/product/leggins4.png"
       },
       {
-        "src": "https://your.cdn/product/leggins5.png"
+        "src": "https://skyou.cdn/product/leggins5.png"
       }
     ]
   }
