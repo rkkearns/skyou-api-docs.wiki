@@ -89,19 +89,19 @@ Create a new product
     ],
     "images": [
       {
-        "src": "https://s3.amazonaws.com/alkheme_ecomdev/3rdparty/product/leggins1.png"
+        "src": "https://your.cdn/product/leggins1.png"
       },
       {
-        "src": "https://s3.amazonaws.com/alkheme_ecomdev/3rdparty/product/leggins2.png"
+        "src": "https://your.cdn/product/leggins2.png"
       },
       {
-        "src": "https://s3.amazonaws.com/alkheme_ecomdev/3rdparty/product/leggins3.png"
+        "src": "https://your.cdn/product/leggins3.png"
       },
       {
-        "src": "https://s3.amazonaws.com/alkheme_ecomdev/3rdparty/product/leggins4.png"
+        "src": "https://your.cdn/leggins4.png"
       },
       {
-        "src": "https://s3.amazonaws.com/alkheme_ecomdev/3rdparty/product/leggins5.png"
+        "src": "https://your.cdn/leggins5.png"
       }
     ]
   }
