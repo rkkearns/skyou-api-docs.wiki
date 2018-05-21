@@ -35,8 +35,8 @@ SKYOU variants IDs of products designed in CS should be obtained from the produc
 [[images/product_page_api_settings_popup.png]]
 
 # Setup third-party products
-Use products resource to setup your products in CS and obtain SKYOU variants IDs from the response. See products resource for details.
-For these products, you should pass print file for the line item. See orders resource for details.
+Use `products` resource to setup your products in CS and obtain SKYOU variants IDs from the response. See `products` resource for details.
+For these products, you should pass print file for the line item. See `orders` resource for details.
 
 ## Magento Store Product Setup
 where to associate your Magento product with SKYOU product variant ID to make it identifiable by API.
