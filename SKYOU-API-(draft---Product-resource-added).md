@@ -98,10 +98,10 @@ Create a new product
         "src": "https://your.cdn/product/leggins3.png"
       },
       {
-        "src": "https://your.cdn/leggins4.png"
+        "src": "https://your.cdn/product/leggins4.png"
       },
       {
-        "src": "https://your.cdn/leggins5.png"
+        "src": "https://your.cdn/product/leggins5.png"
       }
     ]
   }
@@ -169,6 +169,80 @@ Response:
 |Variant|object|Product variant object|
 |variant.size|string|Required. SKYOU Size name [TBD] list of sizes |
 |variant.price|string|Required. Price of a variant|
+
+```
+GET /products/{skyou_product_id}
+```
+
+Fetch specific product
+
+Response: 200 OK
+```json
+{
+  "product": {
+    "id": "688e0275-7f52-45c1-a9de-9c06cf756ccd",
+    "type": "DFHH",
+    "name": "Leggins",
+    "description": "Leggins description",
+    "price": "60.99",
+    "owner": "janesmith@skyou.com",
+    "variants": [
+      {
+        "id": "985fb60a-064f-42ae-aa6b-f55734bda75b",
+        "size": "XS",
+        "price": "60.99"
+      },
+      {
+        "id": "7a86d20c-dbfa-4989-b6d5-88d0543b4190",
+        "size": "S",
+        "price": "60.99"
+      },
+      {
+        "id": "c2239898-452b-456f-a2c3-b8a3f7b9c672",
+        "size": "M",
+        "price": "60.99"
+      },
+      {
+        "id": "801f3f4f-2633-4832-abc3-4478a398c15d",
+        "size": "L",
+        "price": "60.99"
+      },
+      {
+        "id": "149f226a-dda8-4f06-8f9c-24d6efa33a89",
+        "size": "XL",
+        "price": "60.99"
+      },
+      {
+        "id": "e90d32ca-27cc-4c77-95c0-6d8d6a2e6410",
+        "size": "XXL",
+        "price": "60.99"
+      },
+      {
+        "id": "e90d32ca-27cc-4c77-95c0-6d8d6a2e6410",
+        "size": "XXXL",
+        "price": "60.99"
+      }
+    ],
+    "images": [
+      {
+        "src": "https://your.cdn/product/leggins1.png"
+      },
+      {
+        "src": "https://your.cdn/product/leggins2.png"
+      },
+      {
+        "src": "https://your.cdn/product/leggins3.png"
+      },
+      {
+        "src": "https://your.cdn/product/leggins4.png"
+      },
+      {
+        "src": "https://your.cdn/product/leggins5.png"
+      }
+    ]
+  }
+}
+```
 
 ## Orders
 
