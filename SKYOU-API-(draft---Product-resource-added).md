@@ -274,9 +274,12 @@ Create a new order
       {
         "variantId": "08d153cd-542d-4ca2-8d29-2a7b1f5f6a87",
         "price": "25",
-        "quantity": 2
+        "quantity": 2,
+        "printFileUrl": "https://your.cdn/printfile/empty-DFHH-L.png",
+        "previewUrl": "https://your.cdn/product/leggins1.png"
       }
-    ]
+    ],
+    "packingSlipUrl": "https://your.cdn/PackingSlip.pdf"
   }
 }
 ```
@@ -301,6 +304,9 @@ Create a new order
 |lineItems[].variantId|uuid|Required. SKYOU variant ID|
 |lineItems[].price|string|Required. Price of item, e.g. "39.95"|
 |lineItems[].quantity|integer|Required. Number of products purchased|
+|lineItems[].printFileUrl|string|Required for non SKYOU products. URL to print file. Contact SKYOU for details|
+|lineItems[].previewUrl|string|Required for non SKYOU products. Purchased product image|
+|packingSlipUrl|string|Packing slip URL|
 
 Response:
 201 Created
@@ -328,9 +334,12 @@ Response:
         "productId": "398320f5-575e-4cb7-87a3-64ac9143339a",
         "variantId": "08d153cd-542d-4ca2-8d29-2a7b1f5f6a84",
         "price": 25,
-        "quantity": 2
+        "quantity": 2,
+        "previewUrl": "https://skyou.cdn/c8a250c6-0784-4209-99e7-0d086447be1a.png",
+        "printFileUrl": "https://skyou.cdn/05_21/3a2f7f7a-4adc-4c5d-98f8-f5ffe294feb7.png"
       }
-    ]
+    ],
+    "packingSlipUrl": "https://skyou.cdn/9309c63d-7c72-43c4-8d0d-3be8bc53c33a.pdf"
   }
 }
 ```
