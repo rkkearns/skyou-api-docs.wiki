@@ -27,14 +27,16 @@ The API call limit operates using a "leaky bucket" algorithm [Not implemented ye
 4xx - client error
 5xx - SKYOU error
 
-# Setup Products
-Currently there is no  way to fetch products by API. 
-
-Products should be configured manually by obtaining SKYOU IDs from the product page:
+# Setup SKYOU Products
+SKYOU variants IDs of products designed in CS should be obtained from the product page:
 
 [[images/product_page_api_settings.png]]
 
 [[images/product_page_api_settings_popup.png]]
+
+# Setup third-party products
+Use products resource to setup your products in CS and obtain SKYOU variants IDs from the response. See products resource for details.
+For these products, you should pass print file for the line item. See orders resource for details.
 
 ## Magento Store Product Setup
 where to associate your Magento product with SKYOU product variant ID to make it identifiable by API.
@@ -103,6 +105,57 @@ Create a new product
       }
     ]
   }
+}
+```
+Response:
+201 Created
+```json
+{
+    "product": {
+        "id": "1bbd69a0-d97a-4976-bde1-3291d485acd4",
+        "type": "DFHH",
+        "name": "Leggins",
+        "description": "Leggins description",
+        "price": 60.99,
+        "owner": "janesmith@skyou.com",
+        "variants": [
+            {
+                "id": "43cd16f5-7eb9-457d-963f-6c343fc27b68",
+                "size": "XXL",
+                "price": 60.99
+            },
+            {
+                "id": "78c4fa63-190e-47ea-80ef-540d0bc164ee",
+                "size": "XS",
+                "price": 60.99
+            },
+            {
+                "id": "0ef1d9a3-041e-4197-b25e-b19de641a199",
+                "size": "XL",
+                "price": 60.99
+            },
+            {
+                "id": "8e50e08e-382d-46cf-b49a-e2b6bed5cd17",
+                "size": "M",
+                "price": 60.99
+            },
+            {
+                "id": "7cb0e0cd-8ef3-439e-afa5-6cf6a7db1d49",
+                "size": "L",
+                "price": 60.99
+            },
+            {
+                "id": "521d4823-d0fe-46cb-bcdd-08ac870c28cc",
+                "size": "XXXL",
+                "price": 60.99
+            },
+            {
+                "id": "9d890b1a-90ab-4a56-9bf4-485abc929f9e",
+                "size": "S",
+                "price": 60.99
+            }
+        ]
+    }
 }
 ```
 
