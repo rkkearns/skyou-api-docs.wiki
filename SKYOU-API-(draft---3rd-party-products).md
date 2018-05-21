@@ -284,7 +284,7 @@ Create a new order
           },
           {
             "name": "threadColor",
-            "value": "white"
+            "value": "gray"
           }
          ]
       }
@@ -318,7 +318,7 @@ Create a new order
 |lineItems[].previewUrl|string|Required for non SKYOU products. Purchased product image|
 |lineItems[].properties[]|object[]|Array of line item properties|
 |lineItems[].properties[].name|string|Property name. E.g. threadColor|
-|lineItems[].properties[].value|string|Property value. E.g. white|
+|lineItems[].properties[].value|string|Property value. E.g. gray|
 |packingSlipUrl|string|Packing slip URL|
 
 Response:
