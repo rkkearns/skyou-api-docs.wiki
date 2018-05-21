@@ -159,6 +159,17 @@ Response:
 }
 ```
 
+|Property|Type|Description|
+|---|---|---|
+|type|string|Required. Product type code. [TBD] list of available codes |
+|name|string|Required. Product name|
+|description|string|Required. Product description|
+|price|string|Required. A base price of a product|
+|owner|string|Required. Email of CS artist account in name of which product will be created|
+|Variant|object|Product variant object|
+|variant.size|string|Required. SKYOU Size name [TBD] list of sizes |
+|variant.price|string|Required. Price of a variant|
+
 ## Orders
 
 ```
