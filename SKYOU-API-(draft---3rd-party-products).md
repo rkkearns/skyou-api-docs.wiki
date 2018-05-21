@@ -276,7 +276,17 @@ Create a new order
         "price": "25",
         "quantity": 2,
         "printFileUrl": "https://your.cdn/printfile/empty-DFHH-L.png",
-        "previewUrl": "https://your.cdn/product/leggins1.png"
+        "previewUrl": "https://your.cdn/product/leggins1.png",
+        "properties": [
+          {
+            "name": "color",
+            "value": "white"
+          },
+          {
+            "name": "threadColor",
+            "value": "white"
+          }
+         ]
       }
     ],
     "packingSlipUrl": "https://your.cdn/PackingSlip.pdf"
@@ -306,6 +316,9 @@ Create a new order
 |lineItems[].quantity|integer|Required. Number of products purchased|
 |lineItems[].printFileUrl|string|Required for non SKYOU products. URL to print file. Contact SKYOU for details|
 |lineItems[].previewUrl|string|Required for non SKYOU products. Purchased product image|
+|lineItems[].properties[]|object[]|Array of line item properties|
+|lineItems[].properties[].name|string|Property name. E.g. threadColor|
+|lineItems[].properties[].value|string|Property value. E.g. white|
 |packingSlipUrl|string|Packing slip URL|
 
 Response:
