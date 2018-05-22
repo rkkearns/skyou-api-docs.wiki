@@ -151,6 +151,7 @@ Add these lines of code into your styles.css file:
 #### 5.1. Images
 To show correct images on Order Confirmation / Shipping confirmation emails, you will need to replace the default line_item image code:
 
+Order Confirmation Email:
 ```
 <!-- SKYOU SHOPPER TOOL START -->
 {% if line.product.metafields.skyou-st.st_version == "1" and line.properties.color %}
@@ -159,6 +160,20 @@ To show correct images on Order Confirmation / Shipping confirmation emails, you
 <!-- SKYOU SHOPPER TOOL END -->
   {% if line.image %}
     <img src="{{ line | img_url: 'compact_cropped' }}" align="left" width="60" height="60" class="order-list__product-image"/>
+  {% endif %}
+{% endif %}
+
+```
+
+Shipping Confirmation Email:
+```
+<!-- SKYOU SHOPPER TOOL START -->
+{% if line.product.metafields.skyou-st.st_version == "1" and line.properties.color %}
+  <img src="{{ line.product.metafields.skyou-st.st_design_resources_url }}full0s-{{ line.properties.color }}.png" width="60" height="60" align="left" class="order-list__product-image" />
+{% else %}
+<!-- SKYOU SHOPPER TOOL END -->
+  {% if line.line_item.image %}
+    <img src="{{ line.line_item | img_url: 'compact_cropped' }}" align="left" width="60" height="60" class="order-list__product-image"/>
   {% endif %}
 {% endif %}
 
