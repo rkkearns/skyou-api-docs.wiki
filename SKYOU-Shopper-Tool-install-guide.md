@@ -142,6 +142,9 @@ Add these lines of code into your styles.css file:
    max-width: 100%; 
    height: auto !important;
 }
+.stOptionsAttach div {
+   vertical-align: top;
+}
 ```
 
 ### 5. Emails
