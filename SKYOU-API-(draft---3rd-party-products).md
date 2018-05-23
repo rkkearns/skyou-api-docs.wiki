@@ -279,11 +279,11 @@ Create a new order
         "previewUrl": "https://your.cdn/product/leggins1.png",
         "properties": [
           {
-            "name": "color_rgb",
-            "value": "#317a8c"
+            "name": "color",
+            "value": "#536cff"
           },
           {
-            "name": "threads",
+            "name": "threadsColor",
             "value": "#000000"
           }
          ]
@@ -317,7 +317,7 @@ Create a new order
 |lineItems[].printFileUrl|string|Required for non SKYOU products. URL to print file. Contact SKYOU for details|
 |lineItems[].previewUrl|string|Required for non SKYOU products. Purchased product image|
 |lineItems[].properties[]|object[]|Array of line item properties|
-|lineItems[].properties[].name|string|Property name. E.g. color_rgb, threads|
+|lineItems[].properties[].name|string|Property name. E.g. color, threadsColor|
 |lineItems[].properties[].value|string|Property value. E.g. #FFFFFF|
 |packingSlipUrl|string|Packing slip URL|
 
@@ -325,14 +325,13 @@ Create a new order
 Required properties for non Skyou products:
 * printFileUrl
 * previewUrl
-* properties (color_rgb, threads)
+* properties (color, threadsColor)
 
 ### Line item properties
 |Name|Value|Description|
 |---|---|---|
-|color|white|Background color name of ordered product|
-|color_rgb|#FFFFFF|Background color of ordered product|
-|threads|#FFFFFF|Thread color of ordered product. We support such thread colors: #000000, #FFFFFF, #BABCBC|
+|color|#FFFFFF|Background color of ordered product|
+|threadsColor|#FFFFFF|Thread color of ordered product. We support such thread colors: #000000, #FFFFFF, #BABCBC|
 
 Response:
 201 Created
