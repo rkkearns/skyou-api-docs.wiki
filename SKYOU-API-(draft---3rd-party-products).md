@@ -280,11 +280,11 @@ Create a new order
         "properties": [
           {
             "name": "color",
-            "value": "white"
+            "value": "#317a8c"
           },
           {
             "name": "threadColor",
-            "value": "gray"
+            "value": "#000000"
           }
          ]
       }
@@ -317,9 +317,21 @@ Create a new order
 |lineItems[].printFileUrl|string|Required for non SKYOU products. URL to print file. Contact SKYOU for details|
 |lineItems[].previewUrl|string|Required for non SKYOU products. Purchased product image|
 |lineItems[].properties[]|object[]|Array of line item properties|
-|lineItems[].properties[].name|string|Property name. E.g. threadColor|
-|lineItems[].properties[].value|string|Property value. E.g. gray|
+|lineItems[].properties[].name|string|Property name. E.g. color, threadColor|
+|lineItems[].properties[].value|string|Property value. E.g. #FFFFFF|
 |packingSlipUrl|string|Packing slip URL|
+
+### Order non SKYOU products
+Required properties for non Skyou products:
+* printFileUrl
+* previewUrl
+* properties (color, threadColor)
+
+### Line item properties
+|Name|Value|Description|
+|---|---|---|
+|color|#FFFFFF|Background color of ordered product|
+|threadColor|#FFFFFF|Thread color of ordered product. We support such thread colors: #000000, #FFFFFF, #BABCBC|
 
 Response:
 201 Created
