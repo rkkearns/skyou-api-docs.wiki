@@ -279,11 +279,11 @@ Create a new order
         "previewUrl": "https://your.cdn/product/leggins1.png",
         "properties": [
           {
-            "name": "color",
+            "name": "color_rgb",
             "value": "#317a8c"
           },
           {
-            "name": "threadColor",
+            "name": "threads",
             "value": "#000000"
           }
          ]
@@ -325,11 +325,12 @@ Create a new order
 Required properties for non Skyou products:
 * printFileUrl
 * previewUrl
-* properties (color, threadColor)
+* properties (color_rgb, threads)
 
 ### Line item properties
 |Name|Value|Description|
 |---|---|---|
+|color|white|Background color name of ordered product|
 |color_rgb|#FFFFFF|Background color of ordered product|
 |threads|#FFFFFF|Thread color of ordered product. We support such thread colors: #000000, #FFFFFF, #BABCBC|
 
