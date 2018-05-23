@@ -244,6 +244,12 @@ Response: 200 OK
 }
 ```
 
+### Product types
+|Type|Product|Sizes|
+|---|---|---|
+|DFHH|Leggins|XS, S, M, L, XL, XXL, XXXL|
+
+
 ## Orders
 
 ```
