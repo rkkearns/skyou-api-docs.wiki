@@ -317,7 +317,7 @@ Create a new order
 |lineItems[].printFileUrl|string|Required for non SKYOU products. URL to print file. Contact SKYOU for details|
 |lineItems[].previewUrl|string|Required for non SKYOU products. Purchased product image|
 |lineItems[].properties[]|object[]|Array of line item properties|
-|lineItems[].properties[].name|string|Property name. E.g. color, threadColor|
+|lineItems[].properties[].name|string|Property name. E.g. color_rgb, threads|
 |lineItems[].properties[].value|string|Property value. E.g. #FFFFFF|
 |packingSlipUrl|string|Packing slip URL|
 
@@ -330,8 +330,8 @@ Required properties for non Skyou products:
 ### Line item properties
 |Name|Value|Description|
 |---|---|---|
-|color|#FFFFFF|Background color of ordered product|
-|threadColor|#FFFFFF|Thread color of ordered product. We support such thread colors: #000000, #FFFFFF, #BABCBC|
+|color_rgb|#FFFFFF|Background color of ordered product|
+|threads|#FFFFFF|Thread color of ordered product. We support such thread colors: #000000, #FFFFFF, #BABCBC|
 
 Response:
 201 Created
