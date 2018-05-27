@@ -11,10 +11,10 @@ The base endpoint URL is `https://api.skyou.com`.
 The sandbox base endpoint URL is `https://qa-api.skyou.com`.
 
 # API Basics
-- SKYOU API is RESTful.
-- All request must be made over HTTPS.
-- API supports JSON only.
-- Set headers. `Authorization: ACCESS_TOKEN` and `Content-Type: application/json`.
+* SKYOU API is RESTful.
+* All request must be made over HTTPS.
+* API supports JSON only.
+* Set headers. `Authorization: ACCESS_TOKEN` and `Content-Type: application/json`.
 
 # Authentication
 Access tokens are used to authenticate your requests by setting header `Authorization: ACCESS_TOKEN`. Tokens are provided by SKYOU.
@@ -28,18 +28,18 @@ The API call limit operates using a "leaky bucket" algorithm [Not implemented ye
 * 5xx - SKYOU error
 
 # Setup SKYOU Products
-SKYOU variants IDs of products designed in CS should be obtained from the product page:
+SKYOU variant IDs of products designed in CS should be obtained from the product page:
 
 [[images/product_page_api_settings.png]]
 
 [[images/product_page_api_settings_popup.png]]
 
 # Setup third-party products
-Use `products` resource to setup your products in CS and obtain SKYOU variants IDs from the response. See `products` resource for details.
-For these products, you should pass print file for the line item. See `orders` resource for details.
+Use `products` resource to setup your products in CS and obtain SKYOU variant IDs from the response. See `products` resource for details.
+For these products, you should pass the print file for the line item. See `orders` resource for details.
 
 ## Magento Store Product Setup
-where to associate your Magento product with SKYOU product variant ID to make it identifiable by API.
+Where to associate your Magento product with SKYOU product variant ID to make it identifiable by API.
 
 # Resources
 
