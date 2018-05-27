@@ -23,9 +23,9 @@ Access tokens are used to authenticate your requests by setting header `Authoriz
 The API call limit operates using a "leaky bucket" algorithm [Not implemented yet]
 
 # Status codes
-2xx - success
-4xx - client error
-5xx - SKYOU error
+* 2xx - success
+* 4xx - client error
+* 5xx - SKYOU error
 
 # Setup SKYOU Products
 SKYOU variants IDs of products designed in CS should be obtained from the product page:
