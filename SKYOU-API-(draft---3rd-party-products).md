@@ -161,7 +161,7 @@ Response:
 
 |Property|Type|Description|
 |---|---|---|
-|type|string|Required. Product type code. [TBD] list of available codes |
+|type|string|Required. Product type code. Available codes: https://github.com/triebwad/skyou-api-docs/wiki/SKYOU-API-(draft---3rd-party-products)#product-types |
 |name|string|Required. Product name|
 |description|string|Required. Product description|
 |price|string|Required. A base price of a product|
@@ -248,6 +248,8 @@ Response: 200 OK
 |Type|Product|Sizes|
 |---|---|---|
 |DFHH|Leggins|XS, S, M, L, XL, XXL, XXXL|
+|JANS|Classic Backpack|ONE SIZE|
+|...|...|...|
 
 
 ## Orders
