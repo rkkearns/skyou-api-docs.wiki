@@ -320,15 +320,15 @@ Create a new order
 |lineItems[].variantId|uuid|Required. SKYOU variant ID|
 |lineItems[].price|string|Required. Price of item, e.g. "39.95"|
 |lineItems[].quantity|integer|Required. Number of products purchased|
-|lineItems[].printFileUrl|string|Required for non SKYOU products. URL to print file. Contact SKYOU for details|
-|lineItems[].previewUrl|string|Required for non SKYOU products. Purchased product image|
+|lineItems[].printFileUrl|string|Required for third-party products. URL to print file. Contact SKYOU for details|
+|lineItems[].previewUrl|string|Required for third-party products. Purchased product image|
 |lineItems[].properties[]|object[]|Array of line item properties|
 |lineItems[].properties[].name|string|Property name. E.g. color, threadColor|
 |lineItems[].properties[].value|string|Property value. E.g. #FFFFFF|
 |packingSlipUrl|string|Packing slip URL|
 
 ### Order non SKYOU products
-Required properties for non Skyou products:
+Required properties for third-party products:
 * printFileUrl
 * previewUrl
 * properties (color, threadColor)
