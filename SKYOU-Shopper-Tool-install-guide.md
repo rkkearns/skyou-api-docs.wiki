@@ -127,7 +127,7 @@ Replace line item link to match color
 
 ```
 {% if item.product.metafields.skyou-st.st_version == "1" %}
-	<a href="{{ item.url | within: collections.all }}&color={{ item.properties.color }}">{{ item.title }}</a>
+	<a href="{{ item.url | within: collections.all }}&color={{ item.properties.color }}">{{ item.product.title }}</a>
 {% else %}
 	<a href="{{ item.url | within: collections.all }}">{{ item.title }}</a>
 {% endif %}
