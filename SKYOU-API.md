@@ -11,10 +11,10 @@ The base endpoint URL is `https://api.skyou.com`.
 The sandbox base endpoint URL is `https://qa-api.skyou.com`.
 
 # API Basics
-- SKYOU API is RESTful.
-- All request must be made over HTTPS.
-- API supports JSON only.
-- Set headers. `Authorization: ACCESS_TOKEN` and `Content-Type: application/json`.
+* SKYOU API is RESTful.
+* All request must be made over HTTPS.
+* API supports JSON only.
+* Set headers. `Authorization: ACCESS_TOKEN` and `Content-Type: application/json`.
 
 # Authentication
 Access tokens are used to authenticate your requests by setting header `Authorization: ACCESS_TOKEN`. Tokens are provided by SKYOU.
@@ -23,24 +23,231 @@ Access tokens are used to authenticate your requests by setting header `Authoriz
 The API call limit operates using a "leaky bucket" algorithm [Not implemented yet]
 
 # Status codes
-2xx - success
-4xx - client error
-5xx - SKYOU error
+* 2xx - success
+* 4xx - client error
+* 5xx - SKYOU error
 
-# Setup Products
-Currently there is no  way to fetch products by API. 
-
-Products should be configured manually by obtaining SKYOU IDs from the product page:
+# Setup SKYOU Products
+SKYOU variant IDs of products designed in CS should be obtained from the product page:
 
 [[images/product_page_api_settings.png]]
 
 [[images/product_page_api_settings_popup.png]]
 
+# Setup third-party products
+Use `products` resource to setup your products in CS and obtain SKYOU variant IDs from the response. See `products` resource for details.
+For these products, you should pass the print file for the line item. See `orders` resource for details.
+
 ## Magento Store Product Setup
-where to associate your Magento product with SKYOU product variant ID to make it identifiable by API.
+Where to associate your Magento product with SKYOU product variant ID to make it identifiable by API.
 
 # Resources
-## Order
+
+## Products (Beta)
+```
+POST /products
+```
+Create a new product
+```json
+{
+  "product": {
+    "id": "688e0275-7f52-45c1-a9de-9c06cf756ccd",
+    "type": "DFHH",
+    "name": "Leggins",
+    "description": "Leggins description",
+    "price": "60.99",
+    "owner": "janesmith@skyou.com",
+    "variants": [
+      {
+        "size": "XS",
+        "price": "60.99"
+      },
+      {
+        "size": "S",
+        "price": "60.99"
+      },
+      {
+        "size": "M",
+        "price": "60.99"
+      },
+      {
+        "size": "L",
+        "price": "60.99"
+      },
+      {
+        "size": "XL",
+        "price": "60.99"
+      },
+      {
+        "size": "XXL",
+        "price": "60.99"
+      },
+      {
+        "size": "XXXL",
+        "price": "60.99"
+      }
+    ],
+    "images": [
+      {
+        "src": "https://your.cdn/product/leggins1.png"
+      },
+      {
+        "src": "https://your.cdn/product/leggins2.png"
+      },
+      {
+        "src": "https://your.cdn/product/leggins3.png"
+      },
+      {
+        "src": "https://your.cdn/product/leggins4.png"
+      },
+      {
+        "src": "https://your.cdn/product/leggins5.png"
+      }
+    ]
+  }
+}
+```
+Response:
+201 Created
+```json
+{
+    "product": {
+        "id": "1bbd69a0-d97a-4976-bde1-3291d485acd4",
+        "type": "DFHH",
+        "name": "Leggins",
+        "description": "Leggins description",
+        "price": 60.99,
+        "owner": "janesmith@skyou.com",
+        "variants": [
+            {
+                "id": "43cd16f5-7eb9-457d-963f-6c343fc27b68",
+                "size": "XXL",
+                "price": 60.99
+            },
+            {
+                "id": "78c4fa63-190e-47ea-80ef-540d0bc164ee",
+                "size": "XS",
+                "price": 60.99
+            },
+            {
+                "id": "0ef1d9a3-041e-4197-b25e-b19de641a199",
+                "size": "XL",
+                "price": 60.99
+            },
+            {
+                "id": "8e50e08e-382d-46cf-b49a-e2b6bed5cd17",
+                "size": "M",
+                "price": 60.99
+            },
+            {
+                "id": "7cb0e0cd-8ef3-439e-afa5-6cf6a7db1d49",
+                "size": "L",
+                "price": 60.99
+            },
+            {
+                "id": "521d4823-d0fe-46cb-bcdd-08ac870c28cc",
+                "size": "XXXL",
+                "price": 60.99
+            },
+            {
+                "id": "9d890b1a-90ab-4a56-9bf4-485abc929f9e",
+                "size": "S",
+                "price": 60.99
+            }
+        ]
+    }
+}
+```
+
+|Property|Type|Description|
+|---|---|---|
+|type|string|Required. Product type code. Available codes: https://github.com/triebwad/skyou-api-docs/wiki/SKYOU-API-(draft---3rd-party-products)#product-types |
+|name|string|Required. Product name|
+|description|string|Required. Product description|
+|price|string|Required. A base price of a product|
+|owner|string|Required. Email of CS artist account in name of which product will be created|
+|Variant|object|Product variant object|
+|variant.size|string|Required. SKYOU Size name [TBD] list of sizes |
+|variant.price|string|Required. Price of a variant|
+
+```
+GET /products/{skyou_product_id}
+```
+
+Fetch specific product
+
+Response: 200 OK
+```json
+{
+  "product": {
+    "id": "688e0275-7f52-45c1-a9de-9c06cf756ccd",
+    "type": "DFHH",
+    "name": "Leggins",
+    "description": "Leggins description",
+    "price": "60.99",
+    "owner": "janesmith@skyou.com",
+    "variants": [
+      {
+        "id": "985fb60a-064f-42ae-aa6b-f55734bda75b",
+        "size": "XS",
+        "price": "60.99"
+      },
+      {
+        "id": "7a86d20c-dbfa-4989-b6d5-88d0543b4190",
+        "size": "S",
+        "price": "60.99"
+      },
+      {
+        "id": "c2239898-452b-456f-a2c3-b8a3f7b9c672",
+        "size": "M",
+        "price": "60.99"
+      },
+      {
+        "id": "801f3f4f-2633-4832-abc3-4478a398c15d",
+        "size": "L",
+        "price": "60.99"
+      },
+      {
+        "id": "149f226a-dda8-4f06-8f9c-24d6efa33a89",
+        "size": "XL",
+        "price": "60.99"
+      },
+      {
+        "id": "e90d32ca-27cc-4c77-95c0-6d8d6a2e6410",
+        "size": "XXL",
+        "price": "60.99"
+      },
+      {
+        "id": "e90d32ca-27cc-4c77-95c0-6d8d6a2e6410",
+        "size": "XXXL",
+        "price": "60.99"
+      }
+    ],
+    "images": [
+      {
+        "src": "https://skyou.cdn/product/leggins1.png"
+      },
+      {
+        "src": "https://skyou.cdn/product/leggins2.png"
+      },
+      {
+        "src": "https://skyou.cdn/product/leggins3.png"
+      },
+      {
+        "src": "https://skyou.cdn/product/leggins4.png"
+      },
+      {
+        "src": "https://skyou.cdn/product/leggins5.png"
+      }
+    ]
+  }
+}
+```
+
+### Product types (Beta)
+Product type codes can be found by this URL https://docs.google.com/spreadsheets/d/1SF90-ZKf-sHgucSajhEF-UdH5YPIzMyNrAObVGG9_EI/edit?usp=sharing In the meanwhile, we will provide soon an endpoint `/products/types` to get this data. Currently, it is available on dev environment only https://dev-api.skyou.com/products/types. Size codes can be changed a little. We are working to use a single convention for them, because now there are codes XXL, 2XL, XXXL, 3XL, etc.
+
+## Orders
 
 ```
 POST /orders
@@ -70,9 +277,22 @@ Create a new order
       {
         "variantId": "08d153cd-542d-4ca2-8d29-2a7b1f5f6a87",
         "price": "25",
-        "quantity": 2
+        "quantity": 2,
+        "printFileUrl": "https://your.cdn/printfile/empty-DFHH-L.png",
+        "previewUrl": "https://your.cdn/product/leggins1.png",
+        "properties": [
+          {
+            "name": "color",
+            "value": "#536cff"
+          },
+          {
+            "name": "threadColor",
+            "value": "#000000"
+          }
+         ]
       }
-    ]
+    ],
+    "packingSlipUrl": "https://your.cdn/PackingSlip.pdf"
   }
 }
 ```
@@ -97,6 +317,24 @@ Create a new order
 |lineItems[].variantId|uuid|Required. SKYOU variant ID|
 |lineItems[].price|string|Required. Price of item, e.g. "39.95"|
 |lineItems[].quantity|integer|Required. Number of products purchased|
+|lineItems[].printFileUrl|string|Required for third-party products. URL to print file. Contact SKYOU for details|
+|lineItems[].previewUrl|string|Required for third-party products. Purchased product image|
+|lineItems[].properties[]|object[]|Array of line item properties|
+|lineItems[].properties[].name|string|Property name. E.g. color, threadColor|
+|lineItems[].properties[].value|string|Property value. E.g. #FFFFFF|
+|packingSlipUrl|string|Packing slip URL|
+
+### Order non SKYOU products
+Required properties for third-party products:
+* printFileUrl
+* previewUrl
+* properties (color, threadColor)
+
+### Line item properties
+|Name|Value|Description|
+|---|---|---|
+|color|#FFFFFF|Background color of ordered product|
+|threadColor|#FFFFFF|Thread color of ordered product. We support such thread colors: #000000, #FFFFFF, #BABCBC|
 
 Response:
 201 Created
@@ -124,9 +362,12 @@ Response:
         "productId": "398320f5-575e-4cb7-87a3-64ac9143339a",
         "variantId": "08d153cd-542d-4ca2-8d29-2a7b1f5f6a84",
         "price": 25,
-        "quantity": 2
+        "quantity": 2,
+        "previewUrl": "https://skyou.cdn/c8a250c6-0784-4209-99e7-0d086447be1a.png",
+        "printFileUrl": "https://skyou.cdn/05_21/3a2f7f7a-4adc-4c5d-98f8-f5ffe294feb7.png"
       }
-    ]
+    ],
+    "packingSlipUrl": "https://skyou.cdn/9309c63d-7c72-43c4-8d0d-3be8bc53c33a.pdf"
   }
 }
 ```
