@@ -244,13 +244,8 @@ Response: 200 OK
 }
 ```
 
-### Product types
-|Type|Product|Sizes|
-|---|---|---|
-|DFHH|Leggins|XS, S, M, L, XL, XXL, XXXL|
-|JANS|Classic Backpack|ONE SIZE|
-|...|...|...|
-
+### Product types (beta)
+Product type codes can be found by this URL https://docs.google.com/spreadsheets/d/1SF90-ZKf-sHgucSajhEF-UdH5YPIzMyNrAObVGG9_EI/edit?usp=sharing In the meanwhile, we will provide soon an endpoint /products/types to get this data. Currently, it is available on dev environment only https://dev-api.skyou.com/products/types. Size codes can be changed a little. We are working to use a single convention for them, because now there are codes XXL, 2XL, XXXL, etc.
 
 ## Orders
 
