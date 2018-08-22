@@ -161,7 +161,7 @@ Response:
 
 |Property|Type|Description|
 |---|---|---|
-|type|string|Required. Product type code. Available codes: https://github.com/triebwad/skyou-api-docs/wiki/SKYOU-API#product-types |
+|type|string|Required. Product type code. Available codes: https://github.com/triebwad/skyou-api-docs/wiki/SKYOU-API#product-types-beta |
 |name|string|Required. Product name|
 |description|string|Required. Product description|
 |price|string|Required. A base price of a product|
