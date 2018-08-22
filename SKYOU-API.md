@@ -161,7 +161,7 @@ Response:
 
 |Property|Type|Description|
 |---|---|---|
-|type|string|Required. Product type code. Available codes: https://github.com/triebwad/skyou-api-docs/wiki/SKYOU-API-(draft---3rd-party-products)#product-types |
+|type|string|Required. Product type code. Available codes: https://github.com/triebwad/skyou-api-docs/wiki/SKYOU-API#product-types |
 |name|string|Required. Product name|
 |description|string|Required. Product description|
 |price|string|Required. A base price of a product|
@@ -245,7 +245,7 @@ Response: 200 OK
 ```
 
 ### Product types (Beta)
-Product type codes can be found by this URL https://docs.google.com/spreadsheets/d/1SF90-ZKf-sHgucSajhEF-UdH5YPIzMyNrAObVGG9_EI/edit?usp=sharing In the meanwhile, we will provide soon an endpoint `/products/types` to get this data. Currently, it is available on dev environment only https://dev-api.skyou.com/products/types. Size codes can be changed a little. We are working to use a single convention for them, because now there are codes XXL, 2XL, XXXL, 3XL, etc.
+Product type codes can be found by this URL https://docs.google.com/spreadsheets/d/1SF90-ZKf-sHgucSajhEF-UdH5YPIzMyNrAObVGG9_EI/edit?usp=sharing In the meanwhile, we will provide soon an endpoint `/products/types` to get this data. Currently, it is available on dev environment only https://api.skyou.com/products/types. Size codes can be changed a little. We are working to use a single convention for them, because now there are codes XXL, 2XL, XXXL, 3XL, etc.
 
 ## Orders
 
