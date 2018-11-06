@@ -1,3 +1,126 @@
+## Size Charts Images
+<details>
+<summary>Infant/Toddler (cm)</summary>
+<br>
+
+```
+<img src="http://d1hzz0gna78m61.cloudfront.net/SizesCharts/Infant+and+toddler+measurements+centimeters.png">
+```
+
+</details>
+<br>
+
+<details>
+<summary>Infant/Toddler (in)</summary>
+<br>
+
+```
+<img src="http://d1hzz0gna78m61.cloudfront.net/SizesCharts/Infant+and+toddler+measurements+inches.png">
+```
+
+</details>
+<br>
+
+<details>
+<summary>Kids (cm)</summary>
+<br>
+
+```
+<img src="http://d1hzz0gna78m61.cloudfront.net/SizesCharts/Kids+measurements+centimeters.png">
+```
+
+</details>
+<br>
+
+<details>
+<summary>Kids (in)</summary>
+<br>
+
+```
+<img src="http://d1hzz0gna78m61.cloudfront.net/SizesCharts/Kids+measurements+inches.png">
+```
+
+</details>
+<br>
+
+<details>
+<summary>Mens (cm)</summary>
+<br>
+
+```
+<img src="http://d1hzz0gna78m61.cloudfront.net/SizesCharts/Mens+Measurements+centimeters.png">
+```
+
+</details>
+<br>
+
+
+<details>
+<summary>Mens (in)</summary>
+<br>
+
+```
+<img src="http://d1hzz0gna78m61.cloudfront.net/SizesCharts/Mens+Measurements+inches.png">
+```
+
+</details>
+<br>
+
+<details>
+<summary>Mens size conversion</summary>
+<br>
+
+```
+<img src="http://d1hzz0gna78m61.cloudfront.net/SizesCharts/Mens+Size+Conversios.png">
+```
+
+</details>
+<br>
+
+<details>
+<summary>Womens (cm)</summary>
+<br>
+
+```
+<img src="http://d1hzz0gna78m61.cloudfront.net/SizesCharts/Womens+Measurements+centimeters.png">
+```
+
+</details>
+<br>
+
+<details>
+<summary>Womens (in)</summary>
+<br>
+
+```
+<img src="http://d1hzz0gna78m61.cloudfront.net/SizesCharts/Womens+Measurements+inches.png">
+```
+
+</details>
+<br>
+
+<details>
+<summary>Womens size conversion</summary>
+<br>
+
+```
+<img src="http://d1hzz0gna78m61.cloudfront.net/SizesCharts/Womens+size+conversion.png">
+```
+
+</details>
+<br>
+
+<details>
+<summary>Socks</summary>
+<br>
+
+```
+<img src="http://d1hzz0gna78m61.cloudfront.net/SizesCharts/socks.png">
+```
+
+</details>
+<br>
+
 ## Size Charts HTML
 <details>
 <summary>Infant/Toddler (cm)</summary>
