@@ -34,6 +34,27 @@ SKYOU variant IDs of products designed in CS should be obtained from the product
 
 [[images/product_page_api_settings_popup.png]]
 
+# Setup Product patterns
+To create a pattern we need to access the design tool for that product then choose "Add pattern fill"
+
+[[]]
+
+Select an artwork
+
+[[]]
+
+Click on the cog icon next to the selected arwork layer
+
+[[]]
+
+Adjust the patterns parameters then click on "Save"
+
+[[]]
+
+Finally choose a name for the created pattern.
+
+[[]]
+
 # Setup third-party products
 Use `products` resource to setup your products in CS and obtain SKYOU variant IDs from the response. See `products` resource for details.
 For these products, you should pass the print file for the line item. See `orders` resource for details.
@@ -323,6 +344,33 @@ Create a new order
 |lineItems[].properties[].name|string|Property name. E.g. color, threadColor|
 |lineItems[].properties[].value|string|Property value. E.g. #FFFFFF|
 |packingSlipUrl|string|Packing slip URL|
+
+
+### Order with Artwork patterns
+To create an order with artwork patterns applied it's necessary to incluide the `patternImages` element within our `lineItems`, it must contain the name of the pattern as key and a base64 encoded PNG image as its value.
+
+```json
+  . . .
+    "lineItems": [
+      {
+        "variantId": "08d153cd-542d-4ca2-8d29-2a7b1f5f6a87",
+        "price": "25",
+        "quantity": 2,
+        "patternImages": {
+          "tilted-pattern": "iVBORw0KGgoAAAANSUhEUgAAAywAAAOCCAYAAACVmFYDAACAAElEQVR42uydB3AU..."
+        }
+      }
+    ],
+  . . .
+```
+
+|Property|Type|Description|
+|---|---|---|
+|lineItems[].patternImages.key|string|Pattern name for the image pattern|
+|lineItems[].patternImages.value|string|Base64 encoded image for the pattern|
+
+NOTE: If the order is created with an applied pattern, it will NOT support non-SKYOU products.
+
 
 ### Order non SKYOU products
 Required properties for third-party products:
