@@ -10,6 +10,8 @@ The base endpoint URL is `https://api.skyou.com`.
 
 The sandbox base endpoint URL is `https://qa-api.skyou.com`.
 
+The development base endpoint URL is `https://skyou-cs.dev-lk.mx/cs-api`.
+
 # API Basics
 * SKYOU API is RESTful.
 * All request must be made over HTTPS.
@@ -345,7 +347,7 @@ Create a new order
 To create an order with artwork patterns applied it's necessary to incluide the `patternImages` element within our `lineItems`, it must contain the name of the pattern as key and a base64 encoded PNG image as its value.
 
 ```json
-  . . .
+  ...
     "lineItems": [
       {
         "variantId": "08d153cd-542d-4ca2-8d29-2a7b1f5f6a87",
@@ -356,7 +358,7 @@ To create an order with artwork patterns applied it's necessary to incluide the 
         }
       }
     ],
-  . . .
+  ...
 ```
 
 |Property|Type|Description|
