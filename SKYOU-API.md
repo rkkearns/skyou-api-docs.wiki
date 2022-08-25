@@ -36,29 +36,19 @@ SKYOU variant IDs of products designed in CS should be obtained from the product
 
 # Setup Product patterns
 To create a pattern we need to access the design tool for that product then choose "Add pattern fill"
-
 ![create-product-pattern-1](https://user-images.githubusercontent.com/97114867/186575574-71e68e20-9952-4313-b6e8-cd70a522bbc3.png)
 
-
 Select an artwork
-
 ![create-product-pattern-2](https://user-images.githubusercontent.com/97114867/186575607-04436527-d8b5-4f0f-9891-aaa52aa573e3.png)
 
-
 Click on the cog icon next to the selected arwork layer
-
 ![create-product-pattern-3](https://user-images.githubusercontent.com/97114867/186575637-c2d6aa57-9e57-41cd-bc1d-6e5e3a1012d2.png)
 
-
 Adjust the patterns parameters then click on "Save"
-
 ![create-product-pattern-4](https://user-images.githubusercontent.com/97114867/186575680-43067363-3dc5-40bc-b2a0-6258542c0b9f.png)
 
-
 Finally choose a name for the created pattern.
-
 ![create-product-pattern-5](https://user-images.githubusercontent.com/97114867/186575703-fe5b1223-08db-4ae8-96bc-cae71a062d03.png)
-
 
 # Setup third-party products
 Use `products` resource to setup your products in CS and obtain SKYOU variant IDs from the response. See `products` resource for details.
