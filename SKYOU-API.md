@@ -310,7 +310,8 @@ Create a new order
          ]
       }
     ],
-    "packingSlipUrl": "https://your.cdn/PackingSlip.pdf"
+    "packingSlipUrl": "https://your.cdn/PackingSlip.pdf",
+    "poNumber": "15674"
   }
 }
 ```
@@ -341,6 +342,7 @@ Create a new order
 |lineItems[].properties[].name|string|Property name. E.g. color, threadColor|
 |lineItems[].properties[].value|string|Property value. E.g. #FFFFFF|
 |packingSlipUrl|string|Packing slip URL|
+|poNumber|string|An identifier to be used as external order id|
 
 
 ### Order with Artwork patterns
@@ -354,7 +356,7 @@ To create an order with artwork patterns applied it's necessary to incluide the 
         "price": "25",
         "quantity": 2,
         "patternImages": {
-          "tilted-pattern": "iVBORw0KGgoAAAANSUhEUgAAAywAAAOCCAYAAACVmFYDAACAAElEQVR42uydB3AU..."
+          "tilted-pattern": "https://your.cdn/pattern-image.png"
         }
       }
     ],
@@ -364,7 +366,7 @@ To create an order with artwork patterns applied it's necessary to incluide the 
 |Property|Type|Description|
 |---|---|---|
 |lineItems[].patternImages.key|string|Pattern name for the image pattern|
-|lineItems[].patternImages.value|string|Base64 encoded image for the pattern|
+|lineItems[].patternImages.value|string|Image URL for the pattern|
 
 NOTE: If the order is created with an applied pattern, it will NOT support non-SKYOU products.
 
