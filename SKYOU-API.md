@@ -346,7 +346,7 @@ Create a new order
 
 
 ### Order with Artwork patterns
-To create an order with artwork patterns applied it's necessary to incluide the `patternImages` element within our `lineItems`, it must contain the name of the pattern as key and a base64 encoded PNG image as its value.
+To create an order with artwork patterns applied it's necessary to incluide the `patternImages` element within our `lineItems`, it must contain the name of the pattern as key and a URL to the PNG image as its value.
 
 ```json
   
@@ -414,7 +414,8 @@ Response:
         "printFileUrl": "https://skyou.cdn/05_21/3a2f7f7a-4adc-4c5d-98f8-f5ffe294feb7.png"
       }
     ],
-    "packingSlipUrl": "https://skyou.cdn/9309c63d-7c72-43c4-8d0d-3be8bc53c33a.pdf"
+    "packingSlipUrl": "https://skyou.cdn/9309c63d-7c72-43c4-8d0d-3be8bc53c33a.pdf",
+    "poNumber": "15674"
   }
 }
 ```
@@ -459,7 +460,8 @@ Response: 200 OK
         "price": 25,
         "quantity": 2
       }
-    ]
+    ],
+    "poNumber": "15674"
   }
 }
 ```
@@ -490,6 +492,7 @@ Response: 200 OK
 |lineItems[].price|string|Price of item, e.g. "39.95"|
 |lineItems[].quantity|integer|Number of products purchased|
 |lineItems[].properties|object[]|Array with custom information for the item [Not implemented yet]|
+|poNumber|string|An identifier to be used as external order id|
 
 ## Fulfillment
 
