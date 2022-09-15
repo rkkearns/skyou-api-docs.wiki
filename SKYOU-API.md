@@ -311,7 +311,8 @@ Create a new order
       }
     ],
     "packingSlipUrl": "https://your.cdn/PackingSlip.pdf",
-    "poNumber": "15674"
+    "poNumber": "15674",
+    "omsPriority": "Priority_6"
   }
 }
 ```
@@ -343,6 +344,7 @@ Create a new order
 |lineItems[].properties[].value|string|Property value. E.g. #FFFFFF|
 |packingSlipUrl|string|Packing slip URL|
 |poNumber|string|An identifier to be used as external order id|
+|omsPriority|string|Oms priority for this order. Available priorities are: normal, SMU, Priority_1, Priority_2, Priority_3, Priority_4, Priority_5, Priority_6, Priority_7, Priority_8, Priority_9, VIP. Defaults to normal.|
 
 
 ### Order with Artwork patterns
@@ -411,11 +413,14 @@ Response:
         "price": 25,
         "quantity": 2,
         "previewUrl": "https://skyou.cdn/c8a250c6-0784-4209-99e7-0d086447be1a.png",
-        "printFileUrl": "https://skyou.cdn/05_21/3a2f7f7a-4adc-4c5d-98f8-f5ffe294feb7.png"
+        "printFileUrl": "https://skyou.cdn/05_21/3a2f7f7a-4adc-4c5d-98f8-f5ffe294feb7.png",
+        "omsStatus": "NEW"
       }
     ],
     "packingSlipUrl": "https://skyou.cdn/9309c63d-7c72-43c4-8d0d-3be8bc53c33a.pdf",
-    "poNumber": "15674"
+    "poNumber": "15674",
+    "status": "NEW",
+    "omsPriority": "VIP"
   }
 }
 ```
@@ -458,10 +463,13 @@ Response: 200 OK
         "productId": "398320f5-575e-4cb7-87a3-64ac9143339a",
         "variantId": "08d153cd-542d-4ca2-8d29-2a7b1f5f6a84",
         "price": 25,
-        "quantity": 2
+        "quantity": 2,
+        "omsStatus": "VERIFIED-2"
       }
     ],
-    "poNumber": "15674"
+    "poNumber": "15674",
+    "status": "IN_PROCESS",
+    "omsPriority": "VIP"
   }
 }
 ```
@@ -492,7 +500,10 @@ Response: 200 OK
 |lineItems[].price|string|Price of item, e.g. "39.95"|
 |lineItems[].quantity|integer|Number of products purchased|
 |lineItems[].properties|object[]|Array with custom information for the item [Not implemented yet]|
+|lineItems[].omsStatus|string|The current oms status for the item|
 |poNumber|string|An identifier to be used as external order id|
+|status|string|The current oms status for the order|
+|omsPriority|string|The oms priority for the order|
 
 ## Fulfillment
 
